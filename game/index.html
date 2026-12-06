@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordbrew — Anagram Alchemy</title>
+<meta name="description" content="Wordbrew: brew words from a bubbling rack of six letters. Chain words, catch golden letters, and find the Philosopher's Word.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="game" class="game">
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen screen-title" aria-labelledby="game-title">
+    <p class="eyebrow">A word game in three cauldrons</p>
+    <h1 id="game-title">Wordbrew</h1>
+    <p class="tagline">Anagram alchemy: six letters in the pot, and every word you brew makes the next one pay more.</p>
+    <ol id="how-to-list" class="how-to"></ol>
+    <button id="start-button" class="button button-primary" type="button">Start brewing</button>
+    <p class="fineprint">Three cauldrons, 90 seconds each. Keyboard or mouse — no account, no network, nothing to install.</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen screen-play" hidden aria-labelledby="round-label">
+    <header class="hud">
+      <p id="round-label" class="round-label">Cauldron 1 of 3</p>
+      <p class="score-line">Score <strong id="score-value">0</strong></p>
+    </header>
+    <div id="time-bar" class="time-bar" role="timer" aria-label="Time left in this round">
+      <span class="time-fill"></span>
+      <span id="time-value" class="time-value">90s</span>
+    </div>
+    <p id="chain-badge" class="chain-badge" hidden></p>
+    <div id="rack" class="rack" aria-label="Letter rack"></div>
+    <p id="volatile-note" class="volatile-note"></p>
+    <div class="brew-row">
+      <label class="visually-hidden" for="word-input">Your word</label>
+      <input id="word-input" class="word-input" type="text" autocomplete="off" autocapitalize="characters"
+        spellcheck="false" maxlength="6" placeholder="TYPE A WORD">
+      <button id="brew-button" class="button button-primary" type="button">Brew</button>
+    </div>
+    <div class="brew-tools">
+      <button id="shuffle-button" class="button button-ghost" type="button">Shuffle rack</button>
+      <button id="clear-button" class="button button-ghost" type="button">Clear</button>
+    </div>
+    <p id="feedback" class="feedback" data-kind="info" aria-live="polite">Brew a word to begin.</p>
+    <div class="found">
+      <h2>Cauldron brews <span id="found-count">0 brewed</span></h2>
+      <ul id="found-list" class="found-list"></ul>
+    </div>
+  </section>
+
+  <!-- Round-end screen -->
+  <section id="screen-round-end" class="screen screen-round-end" hidden aria-labelledby="round-end-title">
+    <p class="eyebrow">Round over</p>
+    <h2 id="round-end-title">Cauldron 1 — time's up!</h2>
+    <p id="round-end-score" class="big-score">Round score: 0</p>
+    <ul id="round-end-words" class="word-list"></ul>
+    <button id="next-button" class="button button-primary" type="button">Next cauldron</button>
+  </section>
+
+  <!-- Game-over screen -->
+  <section id="screen-over" class="screen screen-over" hidden aria-labelledby="final-heading">
+    <p class="eyebrow">The pots are empty</p>
+    <h2 id="final-heading">Final tally</h2>
+    <p id="final-score" class="big-score">0 points</p>
+    <ul id="final-stats" class="stats-list"></ul>
+    <h3>Every brew</h3>
+    <ul id="final-words" class="word-list"></ul>
+    <button id="again-button" class="button button-primary" type="button">Brew again</button>
+  </section>
+
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
